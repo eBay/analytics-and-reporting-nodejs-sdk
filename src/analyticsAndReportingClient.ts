@@ -57,12 +57,4 @@ export class AnalyticsAndReportingClient {
     const auth = new KiotaAuthProvider(merged);
     this.analytics = new AnalyticsClient(merged, auth);
   }
-
-  /**
-   * Releases held resources. fetch-based clients keep no connection pool, so this is a
-   * no-op; it exists so callers can share lifecycle code with the Java and Python SDKs.
-   */
-  async close(): Promise<void> {
-    return Promise.resolve();
-  }
 }
