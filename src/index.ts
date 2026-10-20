@@ -14,7 +14,7 @@
 
 export { AnalyticsAndReportingClient } from "./analyticsAndReportingClient.js";
 export type { AnalyticsAndReportingConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   AnalyticsClient,
