@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { AnalyticsAndReportingConfiguration } from "../../configuration/analyticsAndReportingConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/analytics/client/index.js";
+import {
   getCustomerServiceMetric,
   findSellerStandardsProfiles,
   getSellerStandardsProfile,
@@ -27,9 +32,10 @@ import {
 } from "../../generated/analytics/index.js";
 
 /** Typed analytics REST wrapper. One method per operationId over the generated hey-api client. */
-export class AnalyticsClient extends GeneratedRestClient {
+export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: AnalyticsAndReportingConfiguration, auth: KiotaAuthProvider) {
-    super(config.analyticsBaseUrl ?? "https://api.ebay.com/sell/analytics/v1", auth, config);
+    const baseUrl = config.analyticsBaseUrl ?? "https://api.ebay.com/sell/analytics/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getCustomerServiceMetric(
