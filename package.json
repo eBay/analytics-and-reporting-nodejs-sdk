@@ -1,6 +1,6 @@
 {
   "name": "@ebay/analytics-and-reporting-nodejs-sdk",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "eBay Analytics and Reporting SDK for Node.js/TypeScript",
   "type": "module",
   "main": "./dist/index.js",

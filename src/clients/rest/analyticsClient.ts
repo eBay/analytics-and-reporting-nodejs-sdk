@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { AnalyticsAndReportingConfiguration } from "../../configuration/analyticsAndReportingConfiguration.js";
@@ -35,7 +36,8 @@ import {
 export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: AnalyticsAndReportingConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.analyticsBaseUrl ?? "https://api.ebay.com/sell/analytics/v1";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async getCustomerServiceMetric(
