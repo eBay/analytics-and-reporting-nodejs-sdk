@@ -50,7 +50,6 @@ export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getCustomerServiceMetric({
         client: this.client,
-        throwOnError: true,
         path: { customer_service_metric_type: customerServiceMetricType, evaluation_type: evaluationType },
         query,
         headers: this.headers(accessToken, requestOptions),
@@ -65,7 +64,6 @@ export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       findSellerStandardsProfiles({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -80,7 +78,6 @@ export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSellerStandardsProfile({
         client: this.client,
-        throwOnError: true,
         path: { program, cycle },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -95,7 +92,6 @@ export class AnalyticsClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTrafficReport({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
